@@ -1,7 +1,7 @@
 namespace opt_milp;
 
 import std;
-import .internal.core;
+import .internal.opt_milp_core;
 
 struct MilpSolution {
     ok:        bool = false,
@@ -29,7 +29,7 @@ fn solve_integer(c0: i64, c1: i64, c2: i64, w0: i64, w1: i64, w2: i64, cap: i64,
     for x0 in 0..(ub + 1) {
         for x1 in 0..(ub + 1) {
             for x2 in 0..(ub + 1) {
-                if (x0 + x1 + x2) >= min_sum && core::check_budget(w0, w1, w2, x0, x1, x2, cap) {
+                if (x0 + x1 + x2) >= min_sum && opt_milp_core::check_budget(w0, w1, w2, x0, x1, x2, cap) {
                     let obj = c0 * x0 + c1 * x1 + c2 * x2;
                     if !found || obj > best.objective {
                         found = true;

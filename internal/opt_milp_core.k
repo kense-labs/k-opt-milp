@@ -1,4 +1,4 @@
-namespace core;
+namespace opt_milp_core;
 
 import std;
 
