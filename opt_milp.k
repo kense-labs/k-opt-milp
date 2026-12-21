@@ -13,14 +13,14 @@ struct MilpSolution {
     weight:    i64  = 0,
 }
 
-fn milp_diagnostic(rc: i64) -> const u8[:] {
+inline fn milp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid variable bounds"; }
     return "infeasible integer program";
 }
 
 // Maximize c0*x0 + c1*x1 + c2*x2 s.t. w0*x0+w1*x1+w2*x2 <= cap, x0+x1+x2 >= min_sum, 0 <= xi <= ub
-fn solve_integer(c0: i64, c1: i64, c2: i64, w0: i64, w1: i64, w2: i64, cap: i64, min_sum: i64, ub: i64) -> MilpSolution {
+inline fn solve_integer(c0: i64, c1: i64, c2: i64, w0: i64, w1: i64, w2: i64, cap: i64, min_sum: i64, ub: i64) -> MilpSolution {
     if ub < 0 || ub > 6 || w0 < 0 || w1 < 0 || w2 < 0 {
         return MilpSolution { ok: false, rc: 1, .. };
     }
